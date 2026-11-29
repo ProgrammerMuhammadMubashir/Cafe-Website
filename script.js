@@ -56,15 +56,17 @@ app.get(["/mainpage", "/"],(req,res)=>{
   res.render("index.ejs")
   })
 
-app.get("/admindashboard",(req,res)=>{
-  if(req.session.signin){
-    res.render("adminpagenew.ejs")
-  }
-  else{
-    res.render("adminlogin.ejs")
-  }
-})
+  app.get("/admindashboard", (req, res) => {
 
+    console.log("Dashboard session:", req.session);
+    console.log("Signin:", req.session.signin);
+
+    if (req.session.signin === true) {
+        return res.render("adminpagenew.ejs");
+    }
+
+    return res.redirect("/adminlogin");
+});
 // app.listen(port,()=>{
 //   console.log("Project is listening at 3000")
 // })
