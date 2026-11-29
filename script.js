@@ -11,7 +11,7 @@ import feedbackroute from "./routes/contactus.js"
 import session from "express-session"
 
 import MongoStore from "connect-mongo";
-
+app.set("trust proxy", 1);
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
